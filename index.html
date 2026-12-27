@@ -1,16 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="ru">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Moonfang Castle</title>
-<style>
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#08060f;color:#d8d2ef;font-family:monospace}
-body{display:grid;place-items:center}
-#launch{position:fixed;inset:0;border:0;width:100%;height:100%;background:#08060f}
-</style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101829"><meta name="robots" content="noindex,nofollow">
+<title>GOOL — Новогоднее чудо</title>
+<meta name="description" content="Маленькое зимнее приключение, созданное специально для тебя.">
+<link rel="stylesheet" href="style.css?v=2.1">
 </head>
 <body>
-<iframe id="launch" src="./moonfang-upstream/index.html" title="Moonfang Castle" allow="autoplay; fullscreen; gamepad" allowfullscreen></iframe>
-</body>
-</html>
+<main id="app">
+<header class="topbar"><a class="brand" id="homeLink" href="./" aria-label="На главную"><span class="brand-icon">✦</span><span>GOOL <small>•</small> Новогоднее чудо</span></a><div class="top-actions"><span class="year">ЗИМА 2027</span><button class="icon-btn" id="sound" aria-label="Включить музыку" title="Включить музыку">♫ <span id="soundState">выкл.</span></button></div></header>
+<section class="game-shell">
+  <div class="game-top"><div id="chapter"><span class="chapter-dot"></span> Зимняя сказка</div><div class="game-tools"><div id="starHud" aria-label="Звёзды, собрано 0 из 6">☆ ☆ ☆ ☆ ☆ ☆</div><button id="mapBtn" class="map-btn hidden" type="button" aria-label="Переключить масштаб карты">Вся карта</button></div></div>
+  <div class="stage" id="stage">
+    <canvas id="world" width="480" height="288" aria-label="Пиксельный зимний игровой мир"></canvas>
+    <div class="vignette"></div>
+    <div id="startScreen" class="overlay start-overlay"><div class="intro">
+      <div class="eyebrow"><span>✦</span> Маленькое приключение <span>✦</span></div>
+      <h1 id="introTitle">Новогоднее<br>чудо</h1>
+      <p id="introText">Где-то среди снежинок спряталось волшебство. Поможешь ему найти дорогу домой?</p>
+      <button class="button primary" id="startBtn">Начать приключение <span>✦</span></button>
+      <button class="button ghost" id="builderBtn">Создать именную игру</button>
+      <div class="meta">~ 5 минут <b>·</b> Без спешки и проигрышей</div>
+    </div></div>
+    <div id="sceneToast" class="scene-toast" aria-live="polite"></div>
+    <div id="puzzle" class="overlay puzzle-overlay hidden"><div class="puzzle-card"><div class="eyebrow">ЛЕДЯНОЕ ОЗЕРО</div><h2>Пробуди огоньки</h2><p id="puzzleText">Запомни порядок, в котором зажигаются фонарики.</p><div id="lanterns" class="lanterns"><button data-lamp="0" aria-label="Розовый фонарь">✿</button><button data-lamp="1" aria-label="Голубой фонарь">❄</button><button data-lamp="2" aria-label="Золотой фонарь">✦</button><button data-lamp="3" aria-label="Зелёный фонарь">❋</button></div><div class="puzzle-actions"><button class="button small ghost" id="repeatPuzzle">Показать ещё раз</button><button class="button small ghost hidden" id="helpPuzzle">Помощь зайчика</button></div><div id="puzzleProgress">○ ○ ○ ○</div></div></div>
+    <div id="ending" class="overlay ending-overlay hidden"><div class="letter"><div class="letter-stars">✦ · ♡ · ✦</div><div id="letterLabel" class="eyebrow">ПИСЬМО ИЗ ЗИМНЕЙ СКАЗКИ</div><h2 id="finalTitle"></h2><p id="finalMessage"></p><div class="signature" id="finalSender"></div><div class="letter-footer">Пусть чудеса случаются не только в сказках.</div><button class="button primary" id="replay">Пройти ещё раз</button><button class="button small ghost" id="finalClose">Посмотреть салют</button></div></div>
+    <div id="dialog" class="dialog hidden" aria-live="polite"><div class="portrait" id="portrait">🐇</div><div class="dialog-body"><div id="speaker">Зайчик Снежок</div><div id="dialogText"></div></div><button id="dialogNext" class="dialog-next" aria-label="Продолжить">Далее ›</button></div>
+  </div>
+  <div class="game-bottom" id="gameBottom"><div class="quest"><div class="quest-icon">✦</div><div><div class="micro">ТВОЁ ЗАДАНИЕ</div><strong id="questText">Начни маленькое путешествие</strong><div id="questHint">Чтобы найти новогоднее чудо</div></div></div><button id="guideBtn" class="guide-btn hidden" type="button">✦ К цели</button><div class="desktop-hint"><kbd>↑</kbd> <kbd>↓</kbd> <kbd>←</kbd> <kbd>→</kbd> <span>движение</span><br><kbd>Пробел</kbd> <span>действие</span></div></div>
+</section>
+<section id="controls" class="controls hidden" aria-label="Управление"><div class="dpad"><button data-key="ArrowUp" class="up" aria-label="Вверх">↑</button><button data-key="ArrowLeft" class="left" aria-label="Влево">←</button><span class="pad-center">✦</span><button data-key="ArrowRight" class="right" aria-label="Вправо">→</button><button data-key="ArrowDown" class="down" aria-label="Вниз">↓</button></div><div class="control-help">Нажми на предмет, чтобы подойти к нему.<br><span id="controlTip">Или управляй стрелками.</span></div><button class="action" id="actionBtn">✦<span>Действие</span></button></section>
+<footer id="footer"><span>Сделано с теплом <span class="heart">♥</span></span><span id="footerText">Маленькое чудо для большого сердца</span></footer>
+</main>
+<dialog id="builder" class="builder">
+  <div class="builder-head"><div><div class="eyebrow">СОЗДАЙ СВОЁ ЧУДО</div><h2>Именная открытка</h2></div><button id="closeBuilder" class="icon-btn" aria-label="Закрыть">✕</button></div>
+  <form id="giftForm">
+  <div class="form-grid"><label>Имя получателя<input id="recipient" required maxlength="45" placeholder="Например, Катя" autocomplete="off"></label><label>От кого<input id="sender" maxlength="60" value="Сергей" placeholder="Твоё имя" autocomplete="off"></label></div>
+  <label>Атмосфера<select id="tone"><option value="warm">Милая и душевная</option><option value="romantic">Романтическая</option><option value="friend">Дружеская и весёлая</option><option value="family">Семейная</option></select></label>
+  <label>Поздравление<textarea id="message" rows="5" maxlength="1200" required></textarea><small id="count"></small></label>
+  <div class="builder-preview"><span>✦</span><div><strong id="previewName">С Новым 2027 годом!</strong><p id="previewTone">Тёплая зимняя сказка</p></div></div>
+  <div class="builder-actions"><button type="submit" class="button primary">Создать ссылку ✦</button><button type="button" class="button ghost" id="previewBtn">Проверить игру</button></div>
+  </form>
+  <div id="shareBox" class="share-box hidden"><label>Ссылка для получателя<input id="giftLink" readonly></label><div class="builder-actions"><button id="copyBtn" class="button primary">Копировать ссылку</button><button id="shareBtn" class="button ghost">Поделиться</button></div><p id="shareStatus" role="status">Отправь эту ссылку в Telegram или ВК. Поздравление откроется после игры.</p><p class="privacy">Имя и текст находятся в самой ссылке. Не добавляй конфиденциальную информацию.</p></div>
+</dialog>
+<audio id="music" loop preload="none" src="music.mp3"></audio>
+<script src="game.js?v=2.3"></script>
+</body></html>
