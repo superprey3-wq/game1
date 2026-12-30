@@ -62,3 +62,19 @@
 }
 @media(max-width:360px){.game-top{flex-wrap:wrap}.game-tools{margin-left:auto}.dpad{grid-template-columns:repeat(3,38px)}.action{width:73px;height:73px}.control-help{font-size:11px}}
 @media(min-width:701px){.stage.zoomed{width:100%;max-height:none}.stage.zoomed canvas{object-fit:fill}}
+
+/* Holiday edition: deeper midnight framing, warm brass trim, crisp text and touch targets. */
+body{background:radial-gradient(ellipse at 42% 2%,#354e6e 0,#1b263f 40%,#101827 78%);background-attachment:fixed}
+.game-shell{border-color:#6b829d;box-shadow:0 12px 50px #080f1dd9,0 0 32px #9dc5e221}
+.game-top,.game-bottom{background:linear-gradient(130deg,#283d59,#263249);border-color:#8296ac}
+.brand-icon{box-shadow:0 0 16px #f4ca7c45}
+#starHud{filter:drop-shadow(0 0 5px #ffdb9e69)}
+.intro h1{text-shadow:0 3px #8f6886,0 5px 14px #13142b,0 0 24px #f8d7b135}
+.intro p{line-height:1.55}.primary,.guide-btn{background:linear-gradient(180deg,#fff1bc,#ffd18c);border-color:#fff1cf}
+.dialog{background:linear-gradient(135deg,#20324df8,#2c3b56f8);border-color:#dcba95;box-shadow:0 5px 25px #0e162bbb}
+.portrait{background:linear-gradient(145deg,#4b617b,#304761);border-color:#c5b6b0}
+.letter{background:linear-gradient(150deg,#fff6e2,#f4dcd1);box-shadow:0 0 35px #ffe4ab60,0 15px 40px #10172b99;border-color:#f5c88c}
+@media(max-width:700px){.stage:has(.ending-overlay:not(.hidden)){aspect-ratio:auto;min-height:0}.stage.zoomed:has(.ending-overlay:not(.hidden)){min-height:0}.ending-overlay:not(.hidden){position:relative;inset:auto;min-height:0;overflow:visible;padding:16px 10px}.stage:has(.ending-overlay:not(.hidden)) .letter{max-height:none;overflow:visible}.stage:has(.ending-overlay:not(.hidden)) canvas{inset:0}.letter p{overflow-wrap:anywhere;white-space:pre-wrap}}
+/* Avoid splitting the long Russian title at desktop and mobile widths. */
+@media(min-width:701px){.intro{width:min(55%,630px)}.intro h1{font-size:clamp(43px,5.25vw,68px);overflow-wrap:normal;word-break:normal}}
+@media(max-width:700px){.intro h1{font-size:clamp(27px,9.3vw,45px);max-height:none;overflow:visible;overflow-wrap:anywhere}}
